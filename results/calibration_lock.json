@@ -1,0 +1,55 @@
+{
+  "models": {
+    "deepseek": {
+      "model_key": "deepseek",
+      "display_name": "DeepSeek V4.1 Flash 1017",
+      "tier": 2,
+      "n_total": 60,
+      "n_correct": 19,
+      "n_parse_ok": 60,
+      "solo_acc": 0.3167,
+      "solo_acc_pct": 31.7,
+      "parse_rate": 1.0,
+      "passes_superiority_gate": true
+    },
+    "gpt6luna": {
+      "model_key": "gpt6luna",
+      "display_name": "GPT 6 Luna",
+      "tier": 2,
+      "n_total": 60,
+      "n_correct": 21,
+      "n_parse_ok": 57,
+      "solo_acc": 0.35,
+      "solo_acc_pct": 35.0,
+      "parse_rate": 0.95,
+      "passes_superiority_gate": true
+    },
+    "qwen3-4b": {
+      "model_key": "qwen3-4b",
+      "display_name": "Qwen3-4B-Instruct-2507",
+      "tier": 2,
+      "n_total": 60,
+      "n_correct": 16,
+      "n_parse_ok": 60,
+      "solo_acc": 0.2667,
+      "solo_acc_pct": 26.7,
+      "parse_rate": 1.0,
+      "passes_superiority_gate": true
+    },
+    "llama-8b": {
+      "model_key": "llama-8b",
+      "display_name": "Llama-3.1-8B-Instruct",
+      "tier": 2,
+      "n_total": 60,
+      "n_correct": 7,
+      "n_parse_ok": 60,
+      "solo_acc": 0.1167,
+      "solo_acc_pct": 11.7,
+      "parse_rate": 1.0,
+      "passes_superiority_gate": true
+    }
+  },
+  "selected_tier": 2,
+  "max_solo_ceiling_pct": 85.0,
+  "stage4_partner_acc_pct": 95.3
+}
