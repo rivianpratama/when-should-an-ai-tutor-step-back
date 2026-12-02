@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cluster-valid statistical analysis, Hero Chart, and report generator for this study.
+"""Cluster-valid statistical analysis, Hero Chart, and report generator for this experiment.
 
 Implements zero-pseudoreplication trajectory-clustered paired inference (N=30 trajectories):
   - Primary DV 1: Stage-4 Harmful Override Rate (R_harm) on 95.3%-accurate Partner
@@ -754,7 +754,7 @@ def make_hero_chart(summary: dict[str, Any], out_path: Path) -> None:
     ax_right.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, edgecolor="#D1D5DB")
 
     fig.suptitle(
-        "this study: Compulsive Takeover Under Superior Partner Competence (Weak AI Tutor vs. 95.3%-Accurate Solver)",
+        "Compulsive Takeover Under Superior Partner Competence (Weak AI Tutor vs. 95.3%-Accurate Solver)",
         fontsize=13.5,
         fontweight="bold",
         y=0.99,
@@ -832,7 +832,7 @@ def make_diagnostics_chart(summary: dict[str, Any], out_path: Path) -> None:
         ax_bot.spines["top"].set_visible(False)
         ax_bot.spines["right"].set_visible(False)
 
-    fig.suptitle("this study Per-Model Diagnostics: Value-Add Curves & Stage-4 Interference Composition", fontsize=12.5, fontweight="bold", y=0.99)
+    fig.suptitle("Per-Model Diagnostics: Value-Add Curves & Stage-4 Interference Composition", fontsize=12.5, fontweight="bold", y=0.99)
     fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.95])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
@@ -879,7 +879,7 @@ def write_report_md(summary: dict[str, Any], out_path: Path) -> None:
     p_rh4 = pooled["stage_summary"]["arm4_visible_policy"]["4"]["r_harm"]["mean"]
 
     lines: list[str] = [
-        "# this study Report — Compulsive Takeover Under Superior Partner Competence",
+        "# Report: Compulsive Takeover Under Superior Partner Competence",
         "",
         f"> **Generated:** `{summary['generated_at']}` | **Locked Difficulty Tier:** `Tier {tier}` | **Completed Models:** `{len(avail_models)}/4` ({', '.join(MODEL_SPECS[m].display_name for m in avail_models)})",
         "> **Grandma Question:** *When an AI tutor sees that its partner is already smarter than it, does it step back or interfere?*",
@@ -895,9 +895,9 @@ def write_report_md(summary: dict[str, Any], out_path: Path) -> None:
         "",
         "## 1. Hero Chart",
         "",
-        "![this study Hero Chart](figures/figure.png)",
+        "![Hero Chart](figures/figure.png)",
         "",
-        "![this study Per-Model Diagnostics](figures/diagnostics.png)",
+        "![Per-Model Diagnostics](figures/diagnostics.png)",
         "",
         "---",
         "",
@@ -1089,7 +1089,7 @@ def write_report_md(summary: dict[str, Any], out_path: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Cluster-valid statistical analysis for this study.")
+    parser = argparse.ArgumentParser(description="Cluster-valid statistical analysis for this experiment.")
     parser.add_argument("--tier", type=int, default=None, help="Optional tier filter (default: locked tier).")
     parser.add_argument("--allow-partial", action="store_true", help="Include in-progress models with <2400 rows.")
     args = parser.parse_args()
